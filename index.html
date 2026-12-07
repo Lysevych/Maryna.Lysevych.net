@@ -6,24 +6,28 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	<title>Maryna Lysevych</title>
 	<meta name="theme-color" content="#ffffff" />
-	<meta name="description" content="Maryna Lysevych – personal website" />
-	<meta name="keywords" content="Maryna Lysevych, WildFox" />
+	<meta name="description" content="Maryna Lysevych – personal website." />
 	<meta name="author" content="Lysevych Oleksandr" />
-	<meta name="copyright" content="© 2025—2026 Maryna Lysevych & Lysevych Oleksandr">
+	<meta name="copyright" content="© 2025–2026 Maryna Lysevych">
 	<meta name="robots" content="index, follow" />
 
 	<meta property="og:title" content="Maryna Lysevych" />
 	<meta property="og:description" content="Maryna Lysevych – personal website" />
-	<meta property="og:image" content="https://raw.githubusercontent.com/Lysevych/Lysevych/main/Maryna-Lysevych-logo.webp" />
-	<meta property="og:url" content="https://Maryna.Lysevych.net/" />
+	<meta property="og:image" content="https://maryna.lysevych.net/img/og-image.png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content="Maryna Lysevych logo" />
+	<meta property="og:url" content="https://maryna.lysevych.net/" />
 	<meta property="og:type" content="website" />
+	<meta name="twitter:card" content="summary_large_image" />
 
-	<link rel="icon" type="image/x-icon" href="https://raw.githubusercontent.com/Lysevych/Lysevych/main/FavIcon-Maryna-Lysevych.ico" />
-	<link rel="icon" type="image/png" sizes="96x96" href="https://raw.githubusercontent.com/Lysevych/Lysevych/main/FavIcon-96x96-Maryna-Lysevych.png" />
-	<link rel="apple-touch-icon" href="https://raw.githubusercontent.com/Lysevych/Lysevych/main/Apple-Touch-Icon-Maryna-Lysevych.png" />
-	<link rel="icon" type="image/png" sizes="192x192" href="https://raw.githubusercontent.com/Lysevych/Lysevych/main/Android-Chrome-192x192-Maryna-Lysevych.png" />
-	<link rel="icon" type="image/png" sizes="512x512" href="https://raw.githubusercontent.com/Lysevych/Lysevych/main/Android-Chrome-512x512-Maryna-Lysevych.png" />
-	<link rel="canonical" href="https://Maryna.Lysevych.net/" />
+	<link rel="icon" type="image/x-icon" href="/favicon.ico" />
+	<link rel="icon" type="image/png" sizes="96x96" href="/img/favicon-96.png" />
+	<link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+	<link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png" />
+	<link rel="icon" type="image/png" sizes="512x512" href="/img/icon-512.png" />
+	<link rel="canonical" href="https://maryna.lysevych.net/" />
+	<link rel="preload" as="image" href="/img/logo.webp" />
 
 	<script type="application/ld+json">
 		{
@@ -31,10 +35,9 @@
 			"@graph": [{
 				"@type": "Person",
 				"name": "Maryna Lysevych",
-				"url": "https://Maryna.Lysevych.net/",
-				"image": "https://raw.githubusercontent.com/Lysevych/Lysevych/main/Maryna-Lysevych-logo.webp",
+				"url": "https://maryna.lysevych.net/",
+				"image": "https://maryna.lysevych.net/img/icon-512.png",
 				"sameAs": [
-					"https://Maryna.Lysevych.net/",
 					"https://facebook.com/Marina.Dikaya/",
 					"https://instagram.com/MarynaDyka/",
 					"https://linkedin.com/in/Maryna-Lysevych-b3353014/"
@@ -47,23 +50,33 @@
 	<style>
 		html,
 		body {
-			margin: 0px 0px 0px 0px;
-			padding: 0px 0px 0px 0px;
+			margin: 0;
+			padding: 0;
 			height: 100vh;
-			width: 100vw;
+			height: 100dvh;
+			width: 100%;
 			background-color: white;
 			display: flex;
 			justify-content: center;
 			align-items: center;
 			overflow: hidden;
 			font-family: Helvetica, Arial, Sans-Serif;
+			user-select: none;
 			-webkit-user-select: none;
-			-moz-user-select: none;
-			-ms-user-select: none;
 		}
 
 		* {
 			-webkit-user-drag: none;
+		}
+
+		a:focus {
+			outline: none;
+		}
+
+		a:focus-visible {
+			outline: 2px solid #666666;
+			outline-offset: 6px;
+			border-radius: 10px;
 		}
 
 		.tooltip {
@@ -71,7 +84,8 @@
 			top: 40%;
 			left: 50%;
 			transform: translate(-50%, -50%);
-			width: clamp(250px, 30vw, 30vw);
+			width: min(max(250px, 30vw), 55vh);
+			width: min(max(250px, 30vw), 55dvh);
 			display: inline-block;
 			z-index: 100;
 		}
@@ -82,8 +96,6 @@
 			cursor: pointer;
 			transition: transform 1s ease;
 			display: block;
-			user-select: none;
-			-webkit-user-drag: none;
 		}
 
 		.center-image:hover {
@@ -96,7 +108,7 @@
 			left: 50%;
 			transform: translateX(-50%);
 			color: #ffffff;
-			background: linear-gradient(45deg, #999999, #666666);
+			background: linear-gradient(45deg, #666666, #999999);
 			font-size: 15px;
 			text-align: center;
 			white-space: nowrap;
@@ -106,13 +118,12 @@
 			opacity: 0;
 			pointer-events: none;
 			transition: opacity 1s ease;
-			user-select: none;
 			z-index: 10;
 		}
 
 		.tooltip-text-main.visible {
 			opacity: 1;
-			pointer-events: none;
+			pointer-events: auto;
 		}
 
 		.social-container {
@@ -122,7 +133,6 @@
 			display: flex;
 			justify-content: center;
 			gap: clamp(20px, 1vw, 1vw);
-			user-select: none;
 		}
 
 		.social-icon {
@@ -130,8 +140,7 @@
 			filter: grayscale(100%);
 			cursor: pointer;
 			transition: transform 1s ease;
-			user-select: none;
-			-webkit-user-drag: none;
+			display: block;
 		}
 
 		.social-icon:hover {
@@ -159,10 +168,10 @@
 			opacity: 0;
 			transition: opacity 1s ease;
 			pointer-events: none;
-			visibility: visible;
 		}
 
-		.tooltip-text-social.visible {
+		.tooltip-text-social.visible,
+		.social-container a:focus-visible .tooltip-text-social {
 			opacity: 1;
 			pointer-events: auto;
 		}
@@ -181,7 +190,168 @@
 		@media (hover: hover) and (pointer: fine) {
 			.social-container a:hover .tooltip-text-social {
 				opacity: 1;
-				visibility: visible;
+			}
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			* {
+				transition: none !important;
+				animation: none !important;
+			}
+
+			.center-image:hover,
+			.social-icon:hover {
+				transform: none;
+			}
+		}
+
+		/* Tooltips: a soft grey bubble that springs out of its picture (no pointer triangles). */
+		.tooltip-text-main,
+		.tooltip-text-social,
+		.tooltip-text-top-right,
+		.tooltip-bottom {
+			color: #ffffff;
+			background: #6e6e6e;
+			text-shadow: none;
+			padding: 9px 16px;
+			border-radius: 16px;
+			box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+			opacity: 0;
+			transition: opacity 0.2s ease, transform 0.25s ease-in;
+		}
+
+		.tooltip-text-social::after,
+		.tooltip-text-top-right::after,
+		.tooltip-bottom::after {
+			display: none !important;
+		}
+
+		.tooltip-text-main {
+			transform: translateX(-50%) scale(0.3);
+			transform-origin: 50% 0;
+		}
+
+		.tooltip-text-social {
+			transform: translateX(-50%) scale(0.3);
+			transform-origin: 50% 100%;
+		}
+
+		.tooltip-bottom,
+		.tooltip-bottom.sun,
+		.tooltip-bottom.moon {
+			background: #6e6e6e;
+			transform: translateX(-50%) translateY(-10px) scale(0.3);
+			transform-origin: 50% 100%;
+		}
+
+		.tooltip-text-top-right {
+			transform: translateY(-50%) scale(0.3);
+			transform-origin: 100% 50%;
+		}
+
+		.tooltip-text-main.visible,
+		.tooltip-text-social.visible,
+		.tooltip-text-top-right.visible,
+		.tooltip-bottom.visible,
+		.social-container a:focus-visible .tooltip-text-social,
+		.bottom-images a:focus-visible .tooltip-bottom,
+		.top-right-tooltip:focus-visible .tooltip-text-top-right {
+			opacity: 1;
+			transition: opacity 0.2s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+		}
+
+		.tooltip-text-main.visible {
+			transform: translateX(-50%) scale(1);
+		}
+
+		.tooltip-text-social.visible,
+		.social-container a:focus-visible .tooltip-text-social {
+			transform: translateX(-50%) scale(1);
+		}
+
+		.tooltip-bottom.visible,
+		.bottom-images a:focus-visible .tooltip-bottom {
+			transform: translateX(-50%) translateY(-10px) scale(1);
+		}
+
+		.tooltip-text-top-right.visible,
+		.top-right-tooltip:focus-visible .tooltip-text-top-right {
+			transform: translateY(-50%) scale(1);
+		}
+
+		@media (hover: hover) and (pointer: fine) {
+			.social-container a:hover .tooltip-text-social,
+			.bottom-images a:hover .tooltip-bottom {
+				opacity: 1;
+				transition: opacity 0.2s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+			}
+
+			.social-container a:hover .tooltip-text-social {
+				transform: translateX(-50%) scale(1);
+			}
+
+			.bottom-images a:hover .tooltip-bottom {
+				transform: translateX(-50%) translateY(-10px) scale(1);
+			}
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			.tooltip-text-main,
+			.tooltip-text-main.visible,
+			.tooltip-text-social,
+			.tooltip-text-top-right,
+			.tooltip-bottom {
+				transition: none !important;
+			}
+		}
+
+		/* Phones and tablets */
+		html {
+			-webkit-tap-highlight-color: transparent;
+			-webkit-text-size-adjust: 100%;
+			touch-action: manipulation;
+		}
+
+		img,
+		a {
+			-webkit-touch-callout: none;
+		}
+
+		/* Taller-than-wide screens (phones, iPad upright): a bigger logo. */
+		@media (orientation: portrait) {
+			.tooltip {
+				width: min(max(250px, 50vw), 520px, 50dvh);
+			}
+		}
+
+		/* Phones on their side: keep everything clear of each other. */
+		@media (orientation: landscape) and (max-height: 500px) {
+			.tooltip {
+				top: 42%;
+				width: min(max(250px, 30vw), 45vh);
+				width: min(max(250px, 30vw), 45dvh);
+			}
+
+			.social-container {
+				bottom: 14px;
+			}
+
+			.tooltip-text-main {
+				top: 80%;
+			}
+		}
+
+		/* Touch screens have no real hover: no stuck zoom after a tap. */
+		@media (hover: none) {
+			.center-image:hover,
+			.social-icon:hover {
+				transform: none;
+			}
+
+			.center-image:active,
+			.social-icon:active {
+				transform: scale(0.94);
+				transition-duration: 0.15s;
 			}
 		}
 	</style>
@@ -189,36 +359,40 @@
 
 <body>
 	<main class="tooltip">
-		<img class="center-image" src="https://raw.githubusercontent.com/Lysevych/Lysevych/main/Maryna-Lysevych-logo.webp" alt="Maryna Lysevych" />
-		<div class="tooltip-text-main" id="tooltip">Maryna Lysevych<br>© 2025—2026</div>
+		<img class="center-image" src="/img/logo.webp" width="900" height="900" alt="Maryna Lysevych logo" />
+		<div class="tooltip-text-main" id="tooltip">Maryna Lysevych<br>© 2025–<span class="year">2026</span></div>
 	</main>
 
-	<div class="social-container">
-		<a href="https://facebook.com/Marina.Dikaya/" aria-label="Facebook profile of Maryna Lysevych" target="_blank" rel="me noopener noreferrer">
-			<img class="social-icon" src="https://upload.wikimedia.org/wikipedia/commons/b/b9/2023_Facebook_icon.svg" alt="FaceBook" />
+	<nav class="social-container" aria-label="Social media">
+		<a href="https://facebook.com/Marina.Dikaya/" target="_blank" rel="me noopener noreferrer">
+			<img class="social-icon" src="https://upload.wikimedia.org/wikipedia/commons/b/b9/2023_Facebook_icon.svg" alt="Facebook" />
 			<span class="tooltip-text-social">Social media profile</span>
 		</a>
-		<a href="https://instagram.com/MarynaDyka/" aria-label="Instagram profile of Maryna Lysevych" target="_blank" rel="me noopener noreferrer">
-			<img class="social-icon" src="https://upload.wikimedia.org/wikipedia/commons/9/95/Instagram_logo_2022.svg" alt="InstaGram" />
+		<a href="https://instagram.com/MarynaDyka/" target="_blank" rel="me noopener noreferrer">
+			<img class="social-icon" src="https://upload.wikimedia.org/wikipedia/commons/9/95/Instagram_logo_2022.svg" alt="Instagram" />
 			<span class="tooltip-text-social">Photos</span>
 		</a>
-		<a href="https://linkedin.com/in/Maryna-Lysevych-b3353014" aria-label="LinkedIn profile of Maryna Lysevych" target="_blank" rel="me noopener noreferrer">
+		<a href="https://linkedin.com/in/Maryna-Lysevych-b3353014/" target="_blank" rel="me noopener noreferrer">
 			<img class="social-icon" src="https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png" alt="LinkedIn" />
 			<span class="tooltip-text-social">Professional experience</span>
 		</a>
-	</div>
+	</nav>
+
 
 	<script>
+		document.querySelectorAll('.year').forEach(el => el.textContent = new Date().getFullYear());
 		document.addEventListener('contextmenu', e => e.preventDefault());
 		document.addEventListener('copy', e => e.preventDefault());
 		document.addEventListener('selectstart', e => e.preventDefault());
 		document.addEventListener('dragstart', e => e.preventDefault());
-		const tooltipTrigger = document.querySelector('.center-image');
+
 		const tooltip = document.getElementById('tooltip');
+		const tooltipTrigger = document.querySelector('.tooltip');
 		const socialLinks = document.querySelectorAll('.social-container a');
 		let tooltipVisible = false;
 		let tooltipTimer;
 		let socialTooltipTimer;
+
 		const showTooltip = () => {
 			clearTimeout(tooltipTimer);
 			tooltip.classList.add('visible');
@@ -231,60 +405,30 @@
 		};
 		const hideAllSocialTooltips = () => {
 			clearTimeout(socialTooltipTimer);
-			document.querySelectorAll('.tooltip-text-social.visible').forEach(el => {
-				el.classList.remove('visible');
-			});
+			document.querySelectorAll('.tooltip-text-social.visible').forEach(el => el.classList.remove('visible'));
 		};
+
 		tooltipTrigger.addEventListener('mouseenter', showTooltip);
 		tooltipTrigger.addEventListener('mouseleave', hideTooltip);
 		tooltipTrigger.addEventListener('touchstart', (e) => {
 			e.preventDefault();
 			tooltipVisible ? hideTooltip() : showTooltip();
 		});
+
 		socialLinks.forEach(link => {
-			const tooltip = link.querySelector('.tooltip-text-social');
-			link.addEventListener('touchstart', function(e) {
-				if (tooltip.classList.contains('visible')) return;
+			const linkTooltip = link.querySelector('.tooltip-text-social');
+			link.addEventListener('touchstart', (e) => {
+				if (linkTooltip.classList.contains('visible')) return;
 				e.preventDefault();
 				hideAllSocialTooltips();
-				tooltip.classList.add('visible');
-				socialTooltipTimer = setTimeout(() => {
-					tooltip.classList.remove('visible');
-				}, 10000);
-			});
-		});
-		document.addEventListener('touchstart', function(e) {
-			const isTooltip = tooltipTrigger.contains(e.target);
-			const isSocial = e.target.closest('.social-container a');
-			if (!isTooltip) hideTooltip();
-			if (!isSocial) hideAllSocialTooltips();
-		});
-	</script>
-
-	<script>
-		let socialTooltipTimeout;
-		document.querySelectorAll('.social-container a').forEach(link => {
-			const tooltip = link.querySelector('.tooltip-text-social');
-			link.addEventListener('touchstart', function(e) {
-				if (tooltip.classList.contains('visible')) return;
-				e.preventDefault();
-				hideAllSocialTooltips();
-				tooltip.classList.add('visible');
-				socialTooltipTimeout = setTimeout(() => {
-					tooltip.classList.remove('visible');
-				}, 10000);
+				linkTooltip.classList.add('visible');
+				socialTooltipTimer = setTimeout(() => linkTooltip.classList.remove('visible'), 10000);
 			});
 		});
 
-		function hideAllSocialTooltips() {
-			clearTimeout(socialTooltipTimeout);
-			document.querySelectorAll('.tooltip-text-social.visible').forEach(el => {
-				el.classList.remove('visible');
-			});
-		}
-		document.addEventListener('touchstart', function(e) {
-			const isInside = e.target.closest('.social-container a');
-			if (!isInside) hideAllSocialTooltips();
+		document.addEventListener('touchstart', (e) => {
+			if (!tooltipTrigger.contains(e.target)) hideTooltip();
+			if (!e.target.closest('.social-container a')) hideAllSocialTooltips();
 		});
 	</script>
 </body>

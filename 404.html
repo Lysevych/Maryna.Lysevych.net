@@ -4,21 +4,23 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="noindex">
+	<meta name="theme-color" content="#999999">
 	<title>Page not found on Maryna.Lysevych.net</title>
+	<link rel="icon" type="image/x-icon" href="/favicon.ico" />
 	<style>
 		body {
-			margin: 0px 0px 0px 0px;
+			margin: 0;
 			height: 100vh;
+			height: 100dvh;
 			display: flex;
 			justify-content: center;
 			align-items: center;
 			background: #999999;
 			position: relative;
-			font-family: Helvetica, Sans-Serif;
+			font-family: Helvetica, Arial, Sans-Serif;
 			user-select: none;
 			-webkit-user-select: none;
-			-moz-user-select: none;
-			-ms-user-select: none;
 		}
 
 		* {
@@ -32,17 +34,17 @@
 			transform: translate(-50%, -50%);
 			border-radius: 10px;
 			filter: drop-shadow(0px 0px 3px #666666);
-			padding: 0px 0px 0px 0px;
 			transition: transform 1s ease;
 		}
 
 		.image-box:hover {
-			cursor: pointer;
 			transform: translate(-50%, -50%) scale(1.1);
 		}
 
 		.main-image {
+			display: block;
 			width: clamp(300px, 50vw, 700px);
+			height: auto;
 			max-height: 500px;
 			object-fit: contain;
 		}
@@ -56,7 +58,22 @@
 			cursor: pointer;
 		}
 
+		.tooltip-container a {
+			display: block;
+		}
+
+		.tooltip-container a:focus {
+			outline: none;
+		}
+
+		.tooltip-container a:focus-visible {
+			outline: 2px solid #ffffff;
+			outline-offset: 6px;
+			border-radius: 10px;
+		}
+
 		.bottom-image {
+			display: block;
 			width: clamp(90px, 3vw, 3vw);
 			height: clamp(90px, 3vw, 3vw);
 			filter: drop-shadow(0px 0px 3px #666666);
@@ -72,49 +89,85 @@
 			position: absolute;
 			bottom: 100%;
 			left: 50%;
-			transform: translateX(-50%);
-			margin-bottom: 20px;
+			margin-bottom: 16px;
 			background-color: #ffffff;
 			color: #666666;
-			padding: 10px 10px 10px 10px;
-			border-radius: 10px;
+			padding: 9px 16px;
+			border-radius: 16px;
 			font-size: 15px;
-			text-shadow: 0px 0px 3px #999999;
 			white-space: nowrap;
+			box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
 			opacity: 0;
-			visibility: hidden;
-			transition: opacity 1s ease;
+			transform: translateX(-50%) scale(0.3);
+			transform-origin: 50% 100%;
+			pointer-events: none;
+			transition: opacity 0.2s ease, transform 0.25s ease-in;
 		}
 
-		.tooltip-text.visible {
+		.tooltip-text.visible,
+		.tooltip-container:focus-within .tooltip-text {
 			opacity: 1;
-			visibility: visible;
-			filter: drop-shadow(0px 0px 3px #666666);
+			transform: translateX(-50%) scale(1);
+			transition: opacity 0.2s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 		}
 
-		.tooltip-text::after {
-			content: "";
-			position: absolute;
-			top: 100%;
-			left: 50%;
-			transform: translateX(-50%);
-			border-left: 7px solid transparent;
-			border-right: 7px solid transparent;
-			border-top: 10px solid #ffffff;
+		@media (prefers-reduced-motion: reduce) {
+			* {
+				transition: none !important;
+			}
+
+			.image-box:hover {
+				transform: translate(-50%, -50%);
+			}
+
+			.bottom-image:hover {
+				transform: none;
+			}
+		}
+		html {
+			-webkit-tap-highlight-color: transparent;
+			-webkit-text-size-adjust: 100%;
+			touch-action: manipulation;
+		}
+
+		img,
+		a {
+			-webkit-touch-callout: none;
+		}
+
+		@media (orientation: portrait) {
+			.main-image {
+				width: min(85vw, 700px);
+			}
+		}
+
+		@media (hover: none) {
+			.image-box:hover {
+				transform: translate(-50%, -50%);
+			}
+
+			.bottom-image:hover {
+				transform: none;
+			}
+
+			.bottom-image:active {
+				transform: scale(0.94);
+				transition-duration: 0.15s;
+			}
 		}
 	</style>
 </head>
 
 <body>
 
-	<div class="image-box">
-		<img class="main-image" src="https://raw.githubusercontent.com/Lysevych/Lysevych/main/404.webp" alt="Page not found on Maryna.Lysevych.net">
-	</div>
+	<main class="image-box">
+		<img class="main-image" src="/img/404.webp" width="1000" height="472" alt="Page not found on Maryna.Lysevych.net">
+	</main>
 
 	<div class="tooltip-container" id="tooltipContainer">
-		<div class="tooltip-text" id="tooltip">Homepage</div>
-		<a href="https://Maryna.Lysevych.net/" id="tooltipLink">
-			<img class="bottom-image" src="https://raw.githubusercontent.com/Lysevych/Lysevych/main/Maryna-Lysevych-white-logo.webp" alt="Maryna Lysevych">
+		<div class="tooltip-text" id="tooltip" aria-hidden="true">Homepage</div>
+		<a href="https://maryna.lysevych.net/" id="tooltipLink" aria-label="Homepage">
+			<img class="bottom-image" src="/img/logo-white.webp" width="256" height="256" alt="Maryna Lysevych logo">
 		</a>
 	</div>
 
@@ -128,42 +181,40 @@
 		const tooltipContainer = document.getElementById('tooltipContainer');
 		let touchedOnce = false;
 		let timeoutId = null;
-		const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-		if (isTouchDevice) {
-			tooltipContainer.addEventListener('touchstart', function(event) {
-				if (!touchedOnce) {
-					event.preventDefault();
-					touchedOnce = true;
-					tooltip.classList.add('visible');
-					timeoutId = setTimeout(() => {
-						touchedOnce = false;
-						tooltip.classList.remove('visible');
-					}, 10000);
-				} else {
-					clearTimeout(timeoutId);
-					tooltip.classList.remove('visible');
-					window.location.href = tooltipLink.href;
-				}
-			}, {
-				passive: false
-			});
-			document.addEventListener('touchstart', function(e) {
-				if (touchedOnce && !tooltipContainer.contains(e.target)) {
+
+		// Mouse and touch both work, so laptops with touch screens get the hint too.
+		tooltipContainer.addEventListener('mouseenter', () => tooltip.classList.add('visible'));
+		tooltipContainer.addEventListener('mouseleave', () => {
+			if (!touchedOnce) tooltip.classList.remove('visible');
+		});
+		tooltipContainer.addEventListener('touchstart', (event) => {
+			if (!touchedOnce) {
+				// First tap shows the hint, second tap opens the homepage.
+				event.preventDefault();
+				touchedOnce = true;
+				tooltip.classList.add('visible');
+				timeoutId = setTimeout(() => {
 					touchedOnce = false;
 					tooltip.classList.remove('visible');
-					clearTimeout(timeoutId);
-				}
-			}, {
-				passive: true
-			});
-		} else {
-			tooltipContainer.addEventListener('mouseenter', function() {
-				tooltip.classList.add('visible');
-			});
-			tooltipContainer.addEventListener('mouseleave', function() {
+				}, 10000);
+			} else {
+				event.preventDefault();
+				clearTimeout(timeoutId);
 				tooltip.classList.remove('visible');
-			});
-		}
+				window.location.href = tooltipLink.href;
+			}
+		}, {
+			passive: false
+		});
+		document.addEventListener('touchstart', (e) => {
+			if (touchedOnce && !tooltipContainer.contains(e.target)) {
+				touchedOnce = false;
+				tooltip.classList.remove('visible');
+				clearTimeout(timeoutId);
+			}
+		}, {
+			passive: true
+		});
 	</script>
 </body>
 
