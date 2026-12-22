@@ -59,8 +59,12 @@
 			cursor: pointer;
 		}
 
+		/* Same size and place as the social icons on the main page. */
 		.tooltip-container a {
 			display: block;
+			position: relative;
+			width: clamp(50px, 3vw, 3vw);
+			height: clamp(50px, 3vw, 3vw);
 		}
 
 		.tooltip-container a:focus {
@@ -75,8 +79,11 @@
 
 		.bottom-image {
 			display: block;
-			width: clamp(90px, 3vw, 3vw);
-			height: clamp(90px, 3vw, 3vw);
+			position: absolute; /* the logo file has clear edges, so it is 20% bigger than its link */
+			top: -10%;
+			left: -10%;
+			width: 120%;
+			height: 120%;
 			cursor: pointer;
 			transition: transform 1s ease;
 		}
@@ -89,7 +96,7 @@
 			position: absolute;
 			bottom: 100%;
 			left: 50%;
-			margin-bottom: 16px;
+			margin-bottom: 20px;
 			background-color: #6e6e6e;
 			color: #ffffff;
 			padding: 9px 16px;
@@ -138,6 +145,13 @@
 		@media (orientation: portrait) {
 			.main-image {
 				width: min(85vw, 700px);
+			}
+		}
+
+		/* Phones on their side, as on the main page. */
+		@media (orientation: landscape) and (max-height: 500px) {
+			.tooltip-container {
+				bottom: 14px;
 			}
 		}
 
