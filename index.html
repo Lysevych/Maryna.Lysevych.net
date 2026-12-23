@@ -8,11 +8,12 @@
 	<meta name="color-scheme" content="light dark" />
 	<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
 	<meta name="theme-color" content="#1c1c1c" media="(prefers-color-scheme: dark)" />
-	<meta name="description" content="Maryna Lysevych – personal website." />
+	<meta name="description" content="Maryna Lysevych – personal website with links to photos, professional experience and social media profile." />
 	<meta name="author" content="Lysevych Oleksandr" />
 	<meta name="copyright" content="© 2025–2026 Maryna Lysevych">
-	<meta name="robots" content="index, follow" />
+	<meta name="robots" content="index, follow, max-image-preview:large" />
 
+	<meta property="og:site_name" content="Maryna Lysevych" />
 	<meta property="og:title" content="Maryna Lysevych" />
 	<meta property="og:description" content="Maryna Lysevych – personal website" />
 	<meta property="og:image" content="https://maryna.lysevych.net/img/og-image.png" />
@@ -33,19 +34,53 @@
 
 	<script type="application/ld+json">
 		{
-			"@context": "https://schema.org/",
-			"@graph": [{
-				"@type": "Person",
-				"name": "Maryna Lysevych",
-				"url": "https://maryna.lysevych.net/",
-				"image": "https://maryna.lysevych.net/img/icon-512.png",
-				"sameAs": [
-					"https://facebook.com/Marina.Dikaya/",
-					"https://instagram.com/MarynaDyka/",
-					"https://linkedin.com/in/Maryna-Lysevych-b3353014/"
-				],
-				"description": "Personal website of Maryna Lysevych."
-			}]
+			"@context": "https://schema.org",
+			"@graph": [
+				{
+					"@type": "WebSite",
+					"@id": "https://maryna.lysevych.net/#website",
+					"name": "Maryna Lysevych",
+					"alternateName": [
+						"Lysevych Maryna",
+						"Maryna.Lysevych.net",
+						"maryna.lysevych.net"
+					],
+					"url": "https://maryna.lysevych.net/",
+					"inLanguage": "en",
+					"publisher": {
+						"@id": "https://maryna.lysevych.net/#person"
+					}
+				},
+				{
+					"@type": "ProfilePage",
+					"@id": "https://maryna.lysevych.net/#page",
+					"name": "Maryna Lysevych",
+					"url": "https://maryna.lysevych.net/",
+					"dateModified": "2026-12-23T12:00:00+02:00",
+					"isPartOf": {
+						"@id": "https://maryna.lysevych.net/#website"
+					},
+					"mainEntity": {
+						"@id": "https://maryna.lysevych.net/#person"
+					}
+				},
+				{
+					"@type": "Person",
+					"@id": "https://maryna.lysevych.net/#person",
+					"name": "Maryna Lysevych",
+					"alternateName": [
+						"Lysevych Maryna",
+						"Марина Лисевич"
+					],
+					"url": "https://maryna.lysevych.net/",
+					"image": "https://maryna.lysevych.net/img/icon-512.png",
+					"sameAs": [
+						"https://facebook.com/Marina.Dikaya/",
+						"https://instagram.com/MarynaDyka/",
+						"https://linkedin.com/in/Maryna-Lysevych-b3353014/"
+					]
+				}
+			]
 		}
 	</script>
 
@@ -93,6 +128,10 @@
 			z-index: 100;
 		}
 
+		h1 {
+			margin: 0;
+		}
+
 		.center-image {
 			width: 100%;
 			height: auto;
@@ -125,6 +164,7 @@
 
 		.social-icon {
 			width: clamp(50px, 3vw, 3vw);
+			height: auto;
 			filter: grayscale(100%);
 			cursor: pointer;
 			display: block;
@@ -275,21 +315,21 @@
 
 <body>
 	<main class="tooltip">
-		<img class="center-image" src="/img/logo.webp" width="900" height="900" alt="Maryna Lysevych logo" />
+		<h1><img class="center-image" src="/img/logo.webp" width="900" height="900" alt="Maryna Lysevych" /></h1>
 		<div class="tooltip-text-main" id="tooltip">Maryna Lysevych<br>© 2025–<span class="year">2026</span></div>
 	</main>
 
 	<nav class="social-container" aria-label="Social media">
 		<a href="https://facebook.com/Marina.Dikaya/" target="_blank" rel="me noopener noreferrer">
-			<img class="social-icon" src="https://upload.wikimedia.org/wikipedia/commons/b/b9/2023_Facebook_icon.svg" alt="Facebook" />
+			<img class="social-icon" width="50" height="50" src="https://upload.wikimedia.org/wikipedia/commons/b/b9/2023_Facebook_icon.svg" alt="Facebook" />
 			<span class="tooltip-text-social">Social media profile</span>
 		</a>
 		<a href="https://instagram.com/MarynaDyka/" target="_blank" rel="me noopener noreferrer">
-			<img class="social-icon" src="/img/instagram.svg" alt="Instagram" />
+			<img class="social-icon" width="50" height="50" src="/img/instagram.svg" alt="Instagram" />
 			<span class="tooltip-text-social">Photos</span>
 		</a>
 		<a href="https://linkedin.com/in/Maryna-Lysevych-b3353014/" target="_blank" rel="me noopener noreferrer">
-			<img class="social-icon" src="https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png" alt="LinkedIn" />
+			<img class="social-icon" width="50" height="50" src="https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png" alt="LinkedIn" />
 			<span class="tooltip-text-social">Professional experience</span>
 		</a>
 	</nav>
