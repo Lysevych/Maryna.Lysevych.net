@@ -82,6 +82,7 @@
 		}
 
 		.tooltip {
+			cursor: default; /* not a link */
 			position: fixed;
 			top: 40%;
 			left: 50%;
@@ -95,8 +96,6 @@
 		.center-image {
 			width: 100%;
 			height: auto;
-			cursor: pointer;
-			transition: transform 0.4s ease;
 			display: block;
 		}
 
@@ -128,7 +127,6 @@
 			width: clamp(50px, 3vw, 3vw);
 			filter: grayscale(100%);
 			cursor: pointer;
-			transition: transform 0.4s ease;
 			display: block;
 		}
 
@@ -156,10 +154,6 @@
 			* {
 				transition: none !important;
 				animation: none !important;
-			}
-
-			.picture {
-				transform: none !important;
 			}
 		}
 
@@ -198,32 +192,6 @@
 			}
 		}
 
-		/* Tilt and light: the picture turns a little after the cursor, with a soft glow under it. */
-		.picture {
-			display: block;
-			position: relative;
-			transition: transform 0.8s cubic-bezier(0.34, 1.4, 0.64, 1);
-		}
-
-		.picture.tilted {
-			transform: perspective(600px) rotateX(var(--turn-x, 0deg)) rotateY(var(--turn-y, 0deg)) scale(1.05);
-			transition: transform 0.2s ease-out;
-		}
-
-		.light {
-			position: absolute;
-			inset: 0;
-			pointer-events: none;
-			opacity: 0;
-			transition: opacity 0.4s ease;
-			background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.12) 45%, transparent 65%);
-			-webkit-mask: var(--shape) center / 100% 100% no-repeat;
-			mask: var(--shape) center / 100% 100% no-repeat;
-		}
-
-		.tilted .light {
-			opacity: 1;
-		}
 
 		/* Phones and tablets */
 		html {
@@ -261,15 +229,6 @@
 			}
 		}
 
-		/* Touch screens: a small press under the finger. */
-		@media (hover: none) {
-			.center-image:active,
-			.social-icon:active {
-				transform: scale(0.94);
-				transition-duration: 0.15s;
-			}
-		}
-
 		/* Dark look, when the device asks for it. */
 		@media (prefers-color-scheme: dark) {
 			html,
@@ -300,33 +259,21 @@
 
 <body>
 	<main class="tooltip">
-		<span class="picture">
-			<img class="center-image" src="/img/logo.webp" width="900" height="900" alt="Maryna Lysevych logo" />
-			<span class="light" style="--shape: url(/img/logo.webp)"></span>
-		</span>
+		<img class="center-image" src="/img/logo.webp" width="900" height="900" alt="Maryna Lysevych logo" />
 		<div class="tooltip-text-main" id="tooltip">Maryna Lysevych<br>© 2025–<span class="year">2026</span></div>
 	</main>
 
 	<nav class="social-container" aria-label="Social media">
 		<a href="https://facebook.com/Marina.Dikaya/" target="_blank" rel="me noopener noreferrer">
-			<span class="picture">
-				<img class="social-icon" src="https://upload.wikimedia.org/wikipedia/commons/b/b9/2023_Facebook_icon.svg" alt="Facebook" />
-				<span class="light" style="--shape: none; border-radius: 50%"></span>
-			</span>
+			<img class="social-icon" src="https://upload.wikimedia.org/wikipedia/commons/b/b9/2023_Facebook_icon.svg" alt="Facebook" />
 			<span class="tooltip-text-social">Social media profile</span>
 		</a>
 		<a href="https://instagram.com/MarynaDyka/" target="_blank" rel="me noopener noreferrer">
-			<span class="picture">
-				<img class="social-icon" src="/img/instagram.svg" alt="Instagram" />
-				<span class="light" style="--shape: url(/img/instagram.svg)"></span>
-			</span>
+			<img class="social-icon" src="/img/instagram.svg" alt="Instagram" />
 			<span class="tooltip-text-social">Photos</span>
 		</a>
 		<a href="https://linkedin.com/in/Maryna-Lysevych-b3353014/" target="_blank" rel="me noopener noreferrer">
-			<span class="picture">
-				<img class="social-icon" src="https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png" alt="LinkedIn" />
-				<span class="light" style="--shape: none; border-radius: 4%"></span>
-			</span>
+			<img class="social-icon" src="https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png" alt="LinkedIn" />
 			<span class="tooltip-text-social">Professional experience</span>
 		</a>
 	</nav>
@@ -382,24 +329,6 @@
 		document.addEventListener('touchstart', (e) => {
 			if (!tooltipTrigger.contains(e.target)) hideTooltip();
 			if (!e.target.closest('.social-container a')) hideAllSocialTooltips();
-		});
-
-		// Tilt and light follow the mouse; touch keeps only the small press.
-		document.querySelectorAll('.picture').forEach(picture => {
-			const area = picture.closest('a, main');
-			const most = picture.closest('main') ? 15 : 22;
-			area.addEventListener('pointermove', (e) => {
-				if (e.pointerType !== 'mouse') return;
-				const box = area.getBoundingClientRect();
-				const x = Math.min(1, Math.max(0, (e.clientX - box.left) / box.width));
-				const y = Math.min(1, Math.max(0, (e.clientY - box.top) / box.height));
-				picture.style.setProperty('--turn-y', `${(x - 0.5) * 2 * most}deg`);
-				picture.style.setProperty('--turn-x', `${(0.5 - y) * 2 * most}deg`);
-				picture.style.setProperty('--x', `${x * 100}%`);
-				picture.style.setProperty('--y', `${y * 100}%`);
-				picture.classList.add('tilted');
-			});
-			area.addEventListener('pointerleave', () => picture.classList.remove('tilted'));
 		});
 	</script>
 </body>
