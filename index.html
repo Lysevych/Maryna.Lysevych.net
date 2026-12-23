@@ -96,35 +96,22 @@
 			width: 100%;
 			height: auto;
 			cursor: pointer;
-			transition: transform 1s ease;
+			transition: transform 0.4s ease;
 			display: block;
-		}
-
-		.center-image:hover {
-			transform: scale(1.1);
 		}
 
 		.tooltip-text-main {
 			position: absolute;
-			top: 85%;
+			top: calc(92% + 14px);
 			left: 50%;
-			transform: translateX(-50%);
-			color: #ffffff;
-			background: linear-gradient(45deg, #666666, #999999);
 			font-size: 15px;
 			text-align: center;
 			white-space: nowrap;
-			text-shadow: 0px 0px 10px #ffffff;
-			padding: 10px 20px 10px 20px;
-			border-radius: 10px;
-			opacity: 0;
 			pointer-events: none;
-			transition: opacity 1s ease;
 			z-index: 10;
 		}
 
 		.tooltip-text-main.visible {
-			opacity: 1;
 			pointer-events: auto;
 		}
 
@@ -141,12 +128,8 @@
 			width: clamp(50px, 3vw, 3vw);
 			filter: grayscale(100%);
 			cursor: pointer;
-			transition: transform 1s ease;
+			transition: transform 0.4s ease;
 			display: block;
-		}
-
-		.social-icon:hover {
-			transform: scale(1.1);
 		}
 
 		.social-container a {
@@ -158,41 +141,15 @@
 			position: absolute;
 			left: 50%;
 			bottom: calc(100% + 20px);
-			transform: translateX(-50%);
-			color: #ffffff;
-			background: linear-gradient(180deg, #999999, #666666);
 			font-size: 15px;
 			text-align: center;
 			white-space: nowrap;
-			text-shadow: 0px 0px 10px #ffffff;
-			padding: 10px 10px 10px 10px;
-			border-radius: 10px;
-			opacity: 0;
-			transition: opacity 1s ease;
 			pointer-events: none;
 		}
 
 		.tooltip-text-social.visible,
 		.social-container a:focus-visible .tooltip-text-social {
-			opacity: 1;
 			pointer-events: auto;
-		}
-
-		.tooltip-text-social::after {
-			content: "";
-			position: absolute;
-			top: 100%;
-			left: 50%;
-			transform: translateX(-50%);
-			border-left: 7px solid transparent;
-			border-right: 7px solid transparent;
-			border-top: 10px solid #666666;
-		}
-
-		@media (hover: hover) and (pointer: fine) {
-			.social-container a:hover .tooltip-text-social {
-				opacity: 1;
-			}
 		}
 
 		@media (prefers-reduced-motion: reduce) {
@@ -201,109 +158,92 @@
 				animation: none !important;
 			}
 
-			.center-image:hover,
-			.social-icon:hover {
-				transform: none;
+			.light {
+				display: none;
 			}
 		}
 
-		/* Tooltips: a soft grey bubble that springs out of its picture (no pointer triangles). */
+		/* Captions: plain words that rise softly into place (no bubble). */
 		.tooltip-text-main,
-		.tooltip-text-social,
-		.tooltip-text-top-right,
-		.tooltip-bottom {
-			color: #ffffff;
-			background: #6e6e6e;
-			text-shadow: none;
-			padding: 9px 16px;
-			border-radius: 16px;
-			box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
-			opacity: 0;
-			transition: opacity 0.2s ease, transform 0.25s ease-in;
-		}
-
-		.tooltip-text-social::after,
-		.tooltip-text-top-right::after,
-		.tooltip-bottom::after {
-			display: none !important;
-		}
-
-		.tooltip-text-main {
-			transform: translateX(-50%) scale(0.3);
-			transform-origin: 50% 0;
-		}
-
 		.tooltip-text-social {
-			transform: translateX(-50%) scale(0.3);
-			transform-origin: 50% 100%;
+			color: #555555;
+			line-height: 1.4;
+			opacity: 0;
+			transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 		}
 
-		.tooltip-bottom,
-		.tooltip-bottom.sun,
-		.tooltip-bottom.moon {
-			background: #6e6e6e;
-			transform: translateX(-50%) translateY(-10px) scale(0.3);
-			transform-origin: 50% 100%;
-		}
-
-		.tooltip-text-top-right {
-			transform: translateY(-50%) scale(0.3);
-			transform-origin: 100% 50%;
+		.tooltip-text-main,
+		.tooltip-text-social {
+			transform: translate(-50%, 6px);
 		}
 
 		.tooltip-text-main.visible,
 		.tooltip-text-social.visible,
-		.tooltip-text-top-right.visible,
-		.tooltip-bottom.visible,
-		.social-container a:focus-visible .tooltip-text-social,
-		.bottom-images a:focus-visible .tooltip-bottom,
-		.top-right-tooltip:focus-visible .tooltip-text-top-right {
+		.social-container a:focus-visible .tooltip-text-social {
 			opacity: 1;
-			transition: opacity 0.2s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 		}
 
-		.tooltip-text-main.visible {
-			transform: translateX(-50%) scale(1);
-		}
-
+		.tooltip-text-main.visible,
 		.tooltip-text-social.visible,
 		.social-container a:focus-visible .tooltip-text-social {
-			transform: translateX(-50%) scale(1);
-		}
-
-		.tooltip-bottom.visible,
-		.bottom-images a:focus-visible .tooltip-bottom {
-			transform: translateX(-50%) translateY(-10px) scale(1);
-		}
-
-		.tooltip-text-top-right.visible,
-		.top-right-tooltip:focus-visible .tooltip-text-top-right {
-			transform: translateY(-50%) scale(1);
+			transform: translate(-50%, 0);
 		}
 
 		@media (hover: hover) and (pointer: fine) {
-			.social-container a:hover .tooltip-text-social,
-			.bottom-images a:hover .tooltip-bottom {
-				opacity: 1;
-				transition: opacity 0.2s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-			}
-
 			.social-container a:hover .tooltip-text-social {
-				transform: translateX(-50%) scale(1);
-			}
-
-			.bottom-images a:hover .tooltip-bottom {
-				transform: translateX(-50%) translateY(-10px) scale(1);
+				opacity: 1;
+				transform: translate(-50%, 0);
 			}
 		}
 
-		@media (prefers-reduced-motion: reduce) {
-			.tooltip-text-main,
-			.tooltip-text-main.visible,
-			.tooltip-text-social,
-			.tooltip-text-top-right,
-			.tooltip-bottom {
-				transition: none !important;
+		/* Light: one slow, soft pass of light over the picture that is pointed at. */
+		.light {
+			position: absolute;
+			inset: 0;
+			overflow: hidden;
+			pointer-events: none;
+			opacity: 0;
+			transition: opacity 0.9s ease;
+			-webkit-mask: var(--shape) center / 100% 100% no-repeat;
+			mask: var(--shape) center / 100% 100% no-repeat;
+		}
+
+		.light::before {
+			content: "";
+			position: absolute;
+			inset: -30% -75%;
+			background: linear-gradient(100deg, transparent 22%, rgba(255, 255, 255, 0.05) 30%, rgba(255, 255, 255, 0.2) 40%, rgba(255, 255, 255, 0.42) 50%, rgba(255, 255, 255, 0.2) 60%, rgba(255, 255, 255, 0.05) 70%, transparent 78%);
+			transform: translateX(-62%);
+			transition: transform 0s 0.9s;
+		}
+
+		.tooltip:focus-visible .light,
+		.tooltip:has(.visible) .light,
+		.social-container a:focus-visible .light,
+		.social-container a:has(.visible) .light {
+			opacity: 1;
+			transition-duration: 0.3s;
+		}
+
+		.tooltip:focus-visible .light::before,
+		.tooltip:has(.visible) .light::before,
+		.social-container a:focus-visible .light::before,
+		.social-container a:has(.visible) .light::before {
+			transform: translateX(62%);
+			transition: transform 2.6s cubic-bezier(0.4, 0, 0.5, 1);
+		}
+
+		@media (hover: hover) {
+			.tooltip:hover .light,
+			.social-container a:hover .light {
+				opacity: 1;
+				transition-duration: 0.3s;
+			}
+
+			.tooltip:hover .light::before,
+			.social-container a:hover .light::before {
+				transform: translateX(62%);
+				transition: transform 2.6s cubic-bezier(0.4, 0, 0.5, 1);
 			}
 		}
 
@@ -339,17 +279,12 @@
 			}
 
 			.tooltip-text-main {
-				top: 80%;
+				top: calc(92% + 2px);
 			}
 		}
 
-		/* Touch screens have no real hover: no stuck zoom after a tap. */
+		/* Touch screens: a small press under the finger. */
 		@media (hover: none) {
-			.center-image:hover,
-			.social-icon:hover {
-				transform: none;
-			}
-
 			.center-image:active,
 			.social-icon:active {
 				transform: scale(0.94);
@@ -368,6 +303,11 @@
 				outline-color: #999999;
 			}
 
+			.tooltip-text-main,
+			.tooltip-text-social {
+				color: #bdbdbd;
+			}
+
 			.social-icon {
 				filter: grayscale(100%) invert(1) brightness(0.8) invert(1); /* lifts the greys, keeps white white */
 			}
@@ -383,20 +323,24 @@
 <body>
 	<main class="tooltip">
 		<img class="center-image" src="/img/logo.webp" width="900" height="900" alt="Maryna Lysevych logo" />
+		<span class="light" style="--shape: url(/img/logo.webp)"></span>
 		<div class="tooltip-text-main" id="tooltip">Maryna Lysevych<br>© 2025–<span class="year">2026</span></div>
 	</main>
 
 	<nav class="social-container" aria-label="Social media">
 		<a href="https://facebook.com/Marina.Dikaya/" target="_blank" rel="me noopener noreferrer">
 			<img class="social-icon" src="https://upload.wikimedia.org/wikipedia/commons/b/b9/2023_Facebook_icon.svg" alt="Facebook" />
+			<span class="light" style="--shape: none; border-radius: 50%"></span>
 			<span class="tooltip-text-social">Social media profile</span>
 		</a>
 		<a href="https://instagram.com/MarynaDyka/" target="_blank" rel="me noopener noreferrer">
 			<img class="social-icon" src="/img/instagram.svg" alt="Instagram" />
+			<span class="light" style="--shape: url(/img/instagram.svg)"></span>
 			<span class="tooltip-text-social">Photos</span>
 		</a>
 		<a href="https://linkedin.com/in/Maryna-Lysevych-b3353014/" target="_blank" rel="me noopener noreferrer">
 			<img class="social-icon" src="https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png" alt="LinkedIn" />
+			<span class="light" style="--shape: none; border-radius: 4%"></span>
 			<span class="tooltip-text-social">Professional experience</span>
 		</a>
 	</nav>
