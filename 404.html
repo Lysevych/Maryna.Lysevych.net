@@ -784,7 +784,11 @@
 			p.globalCompositeOperation = 'destination-out';
 			p.drawImage(mask, 0, 0, W, H);
 			{
-				// Snow stays out of the portrait.
+				// Snow stays out of the round portrait.
+				p.fillStyle = '#000000';
+				p.beginPath();
+				p.arc(14 + w / 2, 14 + h / 2, w * 0.417, 0, 6.3);
+				p.fill();
 				const lower = p.createLinearGradient(0, 14 + h * 0.3, 0, 14 + h * 0.38);
 				lower.addColorStop(0, 'rgba(0,0,0,0)');
 				lower.addColorStop(1, 'rgba(0,0,0,1)');
