@@ -9,7 +9,7 @@
 	<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 	<meta name="theme-color" content="#1c1c1c" media="(prefers-color-scheme: dark)">
 	<title>Page not found on Maryna.Lysevych.net</title>
-	<link rel="icon" type="image/x-icon" href="/favicon.ico" />
+	<link rel="icon" type="image/x-icon" href="/favicon.ico?v=2" />
 	<style>
 		body {
 			margin: 0;
@@ -248,11 +248,6 @@
 			}
 		}
 
-		/* The portrait is drawn in lines on nothing, so a white disc keeps clouds, rain and snow from passing through the face. */
-		.bottom-image {
-			background: radial-gradient(circle closest-side, #ffffff 82.5%, transparent 83%);
-		}
-
 		/* Dark look, when the device asks for it. */
 		@media (prefers-color-scheme: dark) {
 			html {
@@ -269,11 +264,6 @@
 
 			.tooltip-text {
 				color: #bdbdbd;
-			}
-
-			/* Keeps the portrait light, so it does not look like a negative. */
-			.bottom-image {
-				background: radial-gradient(circle closest-side, #e6e6e6 82.5%, transparent 83%);
 			}
 		}
 	</style>
@@ -305,7 +295,7 @@
 	<div class="tooltip-container" id="tooltipContainer">
 		<div class="tooltip-text" id="tooltip" aria-hidden="true">Homepage</div>
 		<a href="https://maryna.lysevych.net/" id="tooltipLink" aria-label="Homepage">
-			<img class="bottom-image" src="/img/logo.webp" width="900" height="900" alt="Maryna Lysevych logo">
+			<img class="bottom-image" src="/img/logo.webp" width="900" height="900" alt="Maryna Lysevych">
 		</a>
 	</div>
 

@@ -19,16 +19,16 @@
 	<meta property="og:image" content="https://maryna.lysevych.net/img/og-image.png" />
 	<meta property="og:image:width" content="1200" />
 	<meta property="og:image:height" content="630" />
-	<meta property="og:image:alt" content="Maryna Lysevych logo" />
+	<meta property="og:image:alt" content="Maryna Lysevych" />
 	<meta property="og:url" content="https://maryna.lysevych.net/" />
 	<meta property="og:type" content="website" />
 	<meta name="twitter:card" content="summary_large_image" />
 
-	<link rel="icon" type="image/x-icon" href="/favicon.ico" />
-	<link rel="icon" type="image/png" sizes="96x96" href="/img/favicon-96.png" />
-	<link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
-	<link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png" />
-	<link rel="icon" type="image/png" sizes="512x512" href="/img/icon-512.png" />
+	<link rel="icon" type="image/x-icon" href="/favicon.ico?v=2" />
+	<link rel="icon" type="image/png" sizes="96x96" href="/img/favicon-96.png?v=2" />
+	<link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=2" />
+	<link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png?v=2" />
+	<link rel="icon" type="image/png" sizes="512x512" href="/img/icon-512.png?v=2" />
 	<link rel="canonical" href="https://maryna.lysevych.net/" />
 	<link rel="preload" as="image" href="/img/logo.webp" />
 
@@ -56,7 +56,7 @@
 					"@id": "https://maryna.lysevych.net/#page",
 					"name": "Maryna Lysevych",
 					"url": "https://maryna.lysevych.net/",
-					"dateModified": "2026-12-23T12:00:00+02:00",
+					"dateModified": "2026-12-28T23:10:00+02:00",
 					"isPartOf": {
 						"@id": "https://maryna.lysevych.net/#website"
 					},
@@ -344,11 +344,6 @@
 			}
 		}
 
-		/* The portrait is drawn in lines on nothing, so a white disc keeps clouds, rain and snow from passing through the face. */
-		.center-image {
-			background: radial-gradient(circle closest-side, #ffffff 82.5%, transparent 83%);
-		}
-
 		/* Dark look, when the device asks for it. */
 		@media (prefers-color-scheme: dark) {
 			html {
@@ -371,11 +366,6 @@
 
 			.social-icon {
 				filter: grayscale(100%) invert(1) brightness(0.8) invert(1); /* lifts the greys, keeps white white */
-			}
-
-			/* Keeps the portrait light, so it does not look like a negative. */
-			.center-image {
-				background: radial-gradient(circle closest-side, #e6e6e6 82.5%, transparent 83%);
 			}
 		}
 	</style>
